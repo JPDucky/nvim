@@ -1,15 +1,15 @@
 return {
-	'stevearc/conform.nvim',
-	event = { 'BufWritePre' },
-	cmd = { 'ConformInfo' },
+	"stevearc/conform.nvim",
+	event = { "BufWritePre" },
+	cmd = { "ConformInfo" },
 	keys = {
 		{
-		'<leader>ff',
-		function()
-			require('conform').format({ async = true })
-		end,
-		mode = "n",
-		desc = 'Format buffer',
+			"<leader>ff",
+			function()
+				require("conform").format({ async = true })
+			end,
+			mode = "n",
+			desc = "Format buffer",
 		},
 	},
 	---@module 'conform'
@@ -17,17 +17,16 @@ return {
 
 	opts = {},
 	config = function()
-
-		require('conform').setup({
+		require("conform").setup({
 			formatters_by_ft = {
-				lua = { 'stylua' },
-				python = { 'isort', 'black' },
-				javascript = { {'prettierd', 'prettier'}, stop_after_first = true },
-				rust = { 'rustfmt', lsp_format = 'fallback' },
+				lua = { "stylua" },
+				python = { "isort", "black" },
+				javascript = { { "prettierd", "prettier" }, stop_after_first = true },
+				rust = { "rustfmt", lsp_format = "fallback" },
 			},
 			format_on_save = { timeout_ms = 500 },
 			formatters = {
-				shfmt = { prepend_args = { '-i', '2' }},
+				shfmt = { prepend_args = { "-i", "2" } },
 				ansible_lint = {},
 				ast_grep = {},
 				autoflake = {},
@@ -105,7 +104,7 @@ return {
 				zigfmt = {},
 				ziggy = {},
 				ziggy_schema = {},
-			}
+			},
 		})
 
 		vim.api.nvim_create_user_command("Format", function(args)
@@ -117,7 +116,7 @@ return {
 					["end"] = { args.line2, end_line:len() },
 				}
 			end
-			require('conform').format({ async = true, lsp_format = 'fallback', range = range })
+			require("conform").format({ async = true, lsp_format = "fallback", range = range })
 		end, { range = true })
 	end,
 

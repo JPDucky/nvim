@@ -1,0 +1,248 @@
+		local servers = {
+			-- Python
+			ruff = {
+				settings = {
+					lint = {
+						run = "onSave",
+						unfixable = { "F401" },
+					},
+					organizeImports = false,
+				},
+				single_file_support = true,
+				root_markers = {
+					"pyproject.toml",
+					"ruff.toml",
+					".ruff.toml",
+					".git",
+					"setup.py",
+					"setup.cfg",
+					"requirements.txt",
+				},
+			},
+			basedpyright = {
+				settings = {
+					analysis = {
+						autoImportCompletions = true,
+						autoSearchPaths = true,
+						diagnosticMode = "workspace",
+						logLevel = "Warning",
+						typeCheckingMode = "basic",
+						useLibraryCodeForTypes = true,
+						inlayHints = {
+							variableTypes = true,
+							callArgumentNames = true,
+							functionReturnTypes = true,
+							genericTypes = true,
+						},
+					},
+				},
+				filetypes = { "python" },
+				root_markers = {
+					"pyproject.toml",
+					"setup.py",
+					"setup.cfg",
+					"requirements.txt",
+					"Pipfile",
+					"pyrightconfig.json",
+					".git",
+				},
+			},
+			-- js/ts
+			ts_ls = {
+				init_options = { hostInfo = "neovim" },
+				filetypes = {
+					"javascript",
+					"javascriptreact",
+					"javascript.jsx",
+					"typescript",
+					"typescriptreact",
+					"typescript.tsx",
+				},
+				root_markers = { "tsconfig.json", "jsconfig.json", "package.json", ".git" },
+			},
+			eslint = {
+				settings = {
+					codeAction = {
+						disableRuleComment = {
+							enable = true,
+							location = "separateLine",
+						},
+						showDocumentation = {
+							enable = true,
+						},
+					},
+					codeActionOnSave = {
+						enable = false,
+						mode = "all",
+					},
+					experimental = {
+						useFlatConfig = false,
+					},
+					format = true,
+					nodePath = "",
+					onIgnoredFiles = "off",
+					problems = {
+						shortenToSingleLine = false,
+					},
+					quiet = false,
+					rulesCustomizations = {},
+					run = "onType",
+					useESLintClass = false,
+					validate = "on",
+					workingDirectory = {
+						mode = "location",
+					},
+				},
+			},
+			biome = {
+				workspace_required = true,
+			},
+			-- web dev
+			tailwindcss = {},
+			html = {},
+			cssls = {},
+			htmx = {},
+			cssmodules_ls = {},
+			css_modules = {},
+			superhtml = {},
+			-- web frameworks
+			svelte = {},
+			astro = {},
+			djlsp = {},
+			mdx_analyzer = {},
+			templ = {},
+			custom_elements_ls = {},
+			-- sql/databases
+			sqls = {},
+			sqlls = {},
+			postgres_lsp = {},
+			atlas = {},
+			sqruff = {},
+			-- DevOps/Configs
+			dockerls = {
+				settings = {
+					docker = {
+						languageserver = {
+							formatter = {
+								ignoreMultilineInstructions = true,
+							},
+						},
+					},
+				},
+			},
+			terraform_ls = {},
+			gh_actions_ls = {},
+			ansible_ls = {
+				settings = {
+					python = {
+						interpreterPath = "Python",
+					},
+					ansible = {
+						path = "ansible",
+					},
+					executionEnvironment = {
+						enabled = false,
+					},
+					validation = {
+						enabled = true,
+						lint = {
+							enabled = true,
+							path = "ansible-lint",
+						},
+					},
+				},
+			},
+			tflint = {},
+			helm_ls = {},
+			gitlab_ci_ls = {},
+			nginx_language_server = {},
+			hyprls = {},
+			systemd_ls = {},
+			terraform_lsp = {},
+			bitbake_language_server = {},
+			-- markup/markdown/documentation
+			jsonls = {},
+			yamlls = {},
+			lemminx = {},
+			marksman = {},
+			markdown_oxide = {
+				root_markers = { ".git", ".obsidian", ".moxide.toml" },
+				filetypes = { "markdown" },
+			},
+			-- other langs
+			clangd = {},
+			gopls = {},
+			zls = {},
+			luau_lsp = {},
+			mojo = {},
+			-- shells
+			bashls = {
+				settings = {
+					bashIde = {
+						globPattern = vim.env.GLOB_PATTERN or "*@(.sh|.inc|.bash|.command|.zsh)",
+					},
+				},
+				filetypes = { "bash", "sh", "zsh" },
+				root_markers = { ".git" },
+			},
+			powershell_es = {},
+			perlnavigator = {},
+			groovyls = {},
+			puppet = {},
+			jinja_lsp = {},
+			perlls = {},
+			awk_ls = {},
+			-- build systems
+			cmake = {},
+			gradle_ls = {},
+			please = {},
+			autotools_ls = {},
+			-- nix-adjacent
+			nixd = {},
+			nil_ls = {},
+			statix = {},
+			nickel_ls = {},
+			-- graphics/diagrams
+			dotls = {},
+			blueprint_ls = {},
+			-- other
+			ast_grep = {},
+			lsp_ai = {
+				init_options = {
+					memory = {
+						file_store = {},
+					},
+					models = {
+						model1 = {
+							type = "open_ai",
+							chat_endpoint = "https://openrouter.ai/api/v1/chat/completions",
+							model = "google/gemini-2.5-flash-preview",
+							auth_token_env_var_name = "OPENROUTER_API_KEY",
+						},
+					},
+					chat = {
+						{
+							trigger = "!C",
+							action_display_name = "Chat",
+							model = "model1",
+							parameters = {
+								max_context = 4096,
+								max_tokens = 1024,
+								system = "You are a code assistant chatbot. The user will ask you for assistance coding and you will do you best to answer succinctly and accurately",
+							},
+						},
+						{
+							trigger = "!CC",
+							action_display_name = "Chat with context",
+							model = "model1",
+							parameters = {
+								max_context = 4096,
+								max_tokens = 1024,
+								system = "You are a code assistant chatbot. The user will ask you for assistance coding and you will do you best to answer succinctly and accurately given the code context:\n\n{CONTEXT}",
+							},
+						},
+					},
+				},
+			},
+		}
+
