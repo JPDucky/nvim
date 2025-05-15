@@ -120,13 +120,11 @@ return {
 				html = {},
 				cssls = {},
 				htmx = {},
-				cssmodules_ls = {},
-				css_modules = {},
 				superhtml = {},
 				-- web frameworks
 				svelte = {},
 				astro = {},
-				djlsp = {},
+				-- djlsp = {},
 				mdx_analyzer = {},
 				templ = {},
 				custom_elements_ls = {},
@@ -134,8 +132,7 @@ return {
 				sqls = {},
 				sqlls = {},
 				postgres_lsp = {},
-				atlas = {},
-				sqruff = {},
+				-- atlas = {},
 				-- devops/configs
 				dockerls = {
 					settings = {
@@ -148,35 +145,13 @@ return {
 						},
 					},
 				},
-				terraform_ls = {},
 				gh_actions_ls = {},
-				ansible_ls = {
-					settings = {
-						python = {
-							interpreterpath = "python",
-						},
-						ansible = {
-							path = "ansible",
-						},
-						executionenvironment = {
-							enabled = false,
-						},
-						validation = {
-							enabled = true,
-							lint = {
-								enabled = true,
-								path = "ansible-lint",
-							},
-						},
-					},
-				},
 				tflint = {},
 				helm_ls = {},
 				gitlab_ci_ls = {},
 				nginx_language_server = {},
 				hyprls = {},
 				systemd_ls = {},
-				terraform_lsp = {},
 				bitbake_language_server = {},
 				-- markup/markdown/documentation
 				jsonls = {},
@@ -222,47 +197,135 @@ return {
 				nickel_ls = {},
 				-- graphics/diagrams
 				dotls = {},
-				blueprint_ls = {},
+				-- blueprint_ls = {},
 				-- other
 				ast_grep = {},
-				lsp_ai = {
-					init_options = {
-						memory = {
-							file_store = {},
+			-- lsp_ai = {
+			-- 		init_options = {
+			-- 			memory = {
+			-- 				file_store = {},
+			-- 			},
+			-- 			models = {
+			-- 				model1 = {
+			-- 					type = "open_ai",
+			-- 					chat_endpoint = "https://openrouter.ai/api/v1/chat/completions",
+			-- 					model = "google/gemini-2.5-flash-preview",
+			-- 					auth_token_env_var_name = "openrouter_api_key",
+			-- 				},
+			-- 			},
+			-- 			chat = {
+			-- 				{
+			-- 					trigger = "!c",
+			-- 					action_display_name = "chat",
+			-- 					model = "model1",
+			-- 					parameters = {
+			-- 						max_context = 4096,
+			-- 						max_tokens = 1024,
+			-- 						system = "you are a code assistant chatbot. the user will ask you for assistance coding and you will do you best to answer succinctly and accurately",
+			-- 					},
+			-- 				},
+			-- 				{
+			-- 					trigger = "!cc",
+			-- 					action_display_name = "chat with context",
+			-- 					model = "model1",
+			-- 					parameters = {
+			-- 						max_context = 4096,
+			-- 						max_tokens = 1024,
+			-- 						system = "you are a code assistant chatbot. the user will ask you for assistance coding and you will do you best to answer succinctly and accurately given the code context:\n\n{context}",
+			-- 					},
+			-- 				},
+			-- 			},
+			-- 		},
+			-- 	},
+			}
+
+			local lsp_server_name = {
+				ansible_ls = {
+					settings = {
+						python = {
+							interpreterpath = "python",
 						},
-						models = {
-							model1 = {
-								type = "open_ai",
-								chat_endpoint = "https://openrouter.ai/api/v1/chat/completions",
-								model = "google/gemini-2.5-flash-preview",
-								auth_token_env_var_name = "openrouter_api_key",
-							},
+						ansible = {
+							path = "ansible",
 						},
-						chat = {
-							{
-								trigger = "!c",
-								action_display_name = "chat",
-								model = "model1",
-								parameters = {
-									max_context = 4096,
-									max_tokens = 1024,
-									system = "you are a code assistant chatbot. the user will ask you for assistance coding and you will do you best to answer succinctly and accurately",
-								},
-							},
-							{
-								trigger = "!cc",
-								action_display_name = "chat with context",
-								model = "model1",
-								parameters = {
-									max_context = 4096,
-									max_tokens = 1024,
-									system = "you are a code assistant chatbot. the user will ask you for assistance coding and you will do you best to answer succinctly and accurately given the code context:\n\n{context}",
-								},
+						executionenvironment = {
+							enabled = false,
+						},
+						validation = {
+							enabled = true,
+							lint = {
+								enabled = true,
+								path = "ansible-lint",
 							},
 						},
 					},
 				},
+				terraform_ls = {},
+				terraform_lsp = {},
+				sqruff = {},
+				cssmodules_ls = {},
+				css_modules = {},
+				djlsp = {},
+				atlas = {},
 			}
+
+			local lspconfig_table = vim.deepcopy(servers)
+			-- local mason_ensure_installed = vim.deepcopy(servers)
+			local mason_ensure_installed = {}
+
+			for server_name, server_config in pairs(lsp_server_name) do
+				lspconfig_table[server_name] = server_config
+			end
+
+			local NO_MASON = false
+
+			-- local mason_to_lsp_map = {
+			-- 	['ansible-language-server'] = 'ansible_ls',
+			-- 	['terraform'] = 'terraform_lsp',
+			-- 	['terraform-ls'] = 'terraform_ls',
+			-- 	['sqruff'] = 'sqruff',
+			-- 	['cssmodules-language-server'] = 'cssmodules',
+			-- }
+			
+			local lsp_to_mason_map = {
+				ansible_ls = "ansible-language-server",
+				terraform_lsp = "terraform",
+				terraform_ls = "terraform-ls",
+				sqruff = "sqruff",
+				css_modules = "cssmodules-language-server",
+				djlsp = "django-template-lsp",
+				atlas = NO_MASON,
+				mojo = NO_MASON,
+				bitbake_language_server = "language-server-bitbake",
+				blueprint_ls = NO_MASON,
+				statix = NO_MASON,
+				nixd = NO_MASON,
+				please = NO_MASON,
+				perlls = NO_MASON,
+			}
+
+			for lsp_name, mason_name in pairs(lspconfig_table) do
+				if type(lsp_name) == "string" then
+					if lsp_to_mason_map[lsp_name] == NO_MASON then
+						print("Skipping Mason for: " .. lsp_name)
+					elseif lsp_to_mason_map[lsp_name] then
+						table.insert(mason_ensure_installed, lsp_to_mason_map[mason_name])
+					else
+						table.insert(mason_ensure_installed, lsp_name)
+					end
+				end
+			end
+
+
+
+			-- for server_name, server_config in pairs(lsp_server_name) do
+			-- 	mason_table[mason_server_name] = server_config
+			-- end
+
+
+			local on_attach = function(client, bufnr)
+				vim.api.nvim_buf_set_option(bufnr, "omnifunc", "v:lua.vim.lsp.omnifunc")
+			end
 
 			local setup = function()
 				vim.diagnostic.config({
@@ -320,25 +383,38 @@ return {
 							prefix = " ",
 							scope = "cursor",
 						}
-						vim.diagnostics.open_float(nil, opts)
+						vim.diagnostic.open_float(nil, opts)
 					end,
 				})
 			end
 
-			local on_attach = function(client, bufnr)
-				vim.api.nvim_buf_set_option(bufnr, "omnifunc", "v:lua.vim.lsp.omnifunc")
-			end
+			require('neoconf').setup({
+				plugins = {
+					lspconfig = {
+						enabled = true
+					},
+				},
+			})
 
-			local ensure_installed = {}
-			for server_name, _ in pairs(servers) do
-				if type(server_name) == "number" then
-					table.insert(ensure_installed, servers[server_name])
-				else
-					table.insert(ensure_installed, server_name)
-				end
-			end
 
-			for server_name, server_opts in pairs(servers) do
+			-- local ensure_installed = {}
+
+			require('mason').setup({
+				ui = {
+					border = "rounded",
+					icons = {
+						package_installed = "✓",
+						package_pending = "➜",
+						package_uninstalled = "✗",
+					},
+				},
+			})
+
+			require('mason-lspconfig').setup({
+				ensure_installed = mason_ensure_installed
+			})
+
+			for server_name, server_opts in pairs(lspconfig_table) do
 				local opts = {
 					on_attach = on_attach,
 					capabilities = capabilities,
@@ -353,21 +429,17 @@ return {
 					opts = vim.tbl_deep_extend("force", opts, server_opts)
 				end
 
-				require("lspconfig")[server_name].setup(opts)
+				require('lspconfig')[server_name].setup(opts)
 			end
-			-- local require
-			-- ("mason-lspconfig").setup({
-			-- 	ensure_installed = ensure_installed,
-			-- })
-			--
-			-- local require
-			-- ("mason-lspconfig").setup_handlers({
+
+			-- require("mason-lspconfig").setup_handlers({
 			-- 	function(server_name)
 			-- 		local opts = {
 			-- 			on_attach = on_attach,
 			-- 			capabilities = capabilities,
 			-- 		}
-			-- 		local server_opts = servers[server_name]
+			-- 		local lsp_name = mason_to_lsp_map[server_name] or server_name
+			-- 		local server_opts = lspconfig_table[lsp_name]
 			-- 		if type(server_opts) == "table" then
 			-- 			opts = vim.tbl_deep_extend("force", opts, server_opts)
 			-- 		end
@@ -375,175 +447,5 @@ return {
 			-- 	end,
 			-- })
 		end,
-	},
-	{
-		"williamboman/mason.nvim",
-		"williamboman/mason-lspconfig.nvim",
-		dependencies = {
-			"neovim/nvim-lspconfig",
-		},
-		build = ":MasonUpdate",
-		config = function()
-			-- Define the fuzzy matching function
-			local function find_mason_match(lsp_name)
-				-- Get Mason packages from the registry directory
-				local mason_packages = {}
-
-				-- Path to the Mason registry
-				local mason_registry_path = vim.fn.stdpath("data") .. "/mason/packages"
-
-				-- Check if the directory exists
-				if vim.fn.isdirectory(mason_registry_path) ~= 1 then
-					vim.notify("Mason packages directory not found. Make sure Mason is installed.", vim.log.levels.WARN)
-					return nil
-				end
-
-				-- Read the directory to get package names
-				local handle = vim.fn.readdir(mason_registry_path)
-				for _, item in ipairs(handle) do
-					table.insert(mason_packages, item)
-				end
-
-				-- Create temporary file with package names for external tools
-				local temp_file = os.tmpname()
-				local file = io.open(temp_file, "w")
-				if not file then
-					vim.notify("Failed to create temporary file", vim.log.levels.ERROR)
-					return nil
-				end
-
-				for _, name in ipairs(mason_packages) do
-					file:write(name .. "\n")
-				end
-				file:close()
-
-				local result = nil
-
-				-- Try fzf first if available
-				if vim.fn.executable("fzf") == 1 then
-					local cmd = string.format("cat %s | fzf --filter=%s -1", temp_file, lsp_name)
-					local fzf_handle = io.popen(cmd)
-
-					if fzf_handle then
-						result = fzf_handle:read("*l")
-						fzf_handle:close()
-					end
-				end
-
-				-- If fzf didn't find a match, try with rg
-				if (not result or result == "") and vim.fn.executable("rg") == 1 then
-					-- Try exact match
-					local cmd = string.format("rg '^%s$' %s", lsp_name, temp_file)
-					local rg_handle = io.popen(cmd)
-
-					if rg_handle then
-						result = rg_handle:read("*l")
-						rg_handle:close()
-					end
-
-					-- Try with dashes instead of underscores
-					if not result or result == "" then
-						local lsp_name_with_dashes = lsp_name:gsub("_", "-")
-						cmd = string.format("rg '^%s$' %s", lsp_name_with_dashes, temp_file)
-						rg_handle = io.popen(cmd)
-
-						if rg_handle then
-							result = rg_handle:read("*l")
-							rg_handle:close()
-						end
-					end
-
-					-- Try fuzzy match if still no result
-					if not result or result == "" then
-						cmd = string.format("rg -i '%s' %s | head -n 1", lsp_name:gsub("_", "[-_]"), temp_file)
-						rg_handle = io.popen(cmd)
-
-						if rg_handle then
-							result = rg_handle:read("*l")
-							rg_handle:close()
-						end
-					end
-				end
-
-				-- Clean up
-				os.remove(temp_file)
-
-				if result and result ~= "" then
-					vim.notify("Matched LSP server " .. lsp_name .. " to Mason package " .. result, vim.log.levels.INFO)
-					return result
-				else
-					vim.notify("No match found for " .. lsp_name, vim.log.levels.WARN)
-					return nil
-				end
-			end
-
-			-- Setup Mason with UI options
-			require("mason").setup({
-				pip = {
-					upgrade_pip = true,
-				},
-				ui = {
-					border = "rounded",
-					icons = {
-						package_installed = "✓",
-						package_pending = "➜",
-						package_uninstalled = "✗",
-					},
-				},
-			})
-
-			-- Your server definitions (same as above)
-			local servers = {
-				lua_ls = {
-					settings = { Lua = { diagnostics = { globals = { "vim" } } } },
-				},
-				pyright = {
-					settings = { python = { analysis = { typeCheckingMode = "off" } } },
-				},
-				-- Add more server configurations, or simple strings for defaults
-				"tsserver",
-				"clangd",
-				"rust_analyzer",
-			}
-
-			-- Process servers for mason-lspconfig
-			local ensure_installed = {}
-			for server_name, server_opts in pairs(servers) do
-				-- Handle both array-style entries (strings) and table entries
-				if type(server_name) == "number" then
-					server_name = server_opts -- In this case, server_opts is actually the name
-				end
-
-				-- Try to find the Mason equivalent with fuzzy matching
-				local mason_name = find_mason_match(server_name)
-				if mason_name then
-					table.insert(ensure_installed, mason_name)
-				end
-			end
-
-			-- Setup mason-lspconfig with fuzzy-matched server names
-			require("mason-lspconfig").setup({
-				ensure_installed = ensure_installed,
-			})
-
-			-- Setup handlers to configure servers
-			require("mason-lspconfig").setup_handlers({
-				function(server_name)
-					local opts = {
-						on_attach = on_attach,
-						capabilities = capabilities,
-					}
-
-					-- Apply server-specific settings if they exist
-					local server_opts = servers[server_name]
-					if type(server_opts) == "table" then
-						opts = vim.tbl_deep_extend("force", opts, server_opts)
-					end
-
-					-- Setup the server with lspconfig
-					require("lspconfig")[server_name].setup(opts)
-				end,
-			})
-		end,
-	},
+	}
 }
