@@ -1,6 +1,7 @@
 return {
 	{
 		"folke/lazydev.nvim",
+		lazy = true,
 		enabled = true,
 		ft = "lua", -- only load on lua files
 		opts = {

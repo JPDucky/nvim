@@ -1,6 +1,7 @@
 return {
 	{
 		"folke/neoconf.nvim",
+		lazy = true,
 		enabled = true,
 		opts = {
 

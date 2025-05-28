@@ -1,6 +1,7 @@
 return {
 	{
 		"hrsh7th/nvim-cmp",
+		lazy = true,
 		enabled = true,
 		priority = 100,
 		dependencies = {

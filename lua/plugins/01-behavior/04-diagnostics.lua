@@ -1,5 +1,7 @@
 return {
   'folke/trouble.nvim',
+  enabled = true,
+  lazy = true,
   opts = {
     position = "bottom",
     height = 10,

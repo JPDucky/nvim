@@ -1,11 +1,13 @@
 return {
   {
     'windwp/nvim-autopairs',
+	lazy = true,
     event = 'InsertEnter',
     config = true,
   },
   {
     'echasnovski/mini.surround',
+	lazy = true,
     config = function ()
       require('mini.surround').setup({
 	mappings = {
@@ -28,6 +30,7 @@ return {
   },
   {
     'numToStr/Comment.nvim',
+	lazy = true,
     opts = {
       padding = true,
       sticky = true,
