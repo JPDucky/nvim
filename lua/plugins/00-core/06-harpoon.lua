@@ -1,6 +1,6 @@
 return {
   "ThePrimeagen/harpoon",
-  lazy = true,
+  -- lazy = true,
   branch = "harpoon2",
   dependencies = { "nvim-lua/plenary.nvim" },
   config = function()

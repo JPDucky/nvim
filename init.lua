@@ -2,8 +2,9 @@ vim.g.mapleader = " "
 vim.g.maplocalleader = ","
 --
 -- import standard config files --
-require('config.core_config')
-require('config.autocmds')
-require('config.lazy')
+require("config.core_config")
+require("config.autocmds")
+require("config.lazy")
 
-vim.cmd('colorscheme onedark')
+vim.o.background = "dark"
+vim.cmd("colorscheme gruvbox")
