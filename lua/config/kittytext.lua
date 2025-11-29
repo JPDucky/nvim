@@ -1,0 +1,93 @@
+-- -- Basic Kitty text sizing protocol implementation for Neovim
+-- -- This is experimental and requires Kitty terminal
+--
+-- local M = {}
+--
+-- -- Check if we're running in Kitty
+-- local function is_kitty()
+--     return vim.env.TERM == "xterm-kitty"
+-- end
+--
+-- -- Send escape sequence to terminal
+-- local function send_escape(sequence)
+--     if is_kitty() then
+--         io.write(sequence)
+--         io.flush()
+--     end
+-- end
+--
+-- -- Format text with specific scale
+-- function M.scale_text(text, scale)
+--     scale = scale or 2
+--     local escape_seq = string.format("\027]66;s=%d;%s\007", scale, text)
+--     send_escape(escape_seq)
+-- end
+--
+-- -- Scale text with width specification
+-- function M.scale_text_with_width(text, scale, width)
+--     scale = scale or 2
+--     width = width or 0
+--     local escape_seq = string.format("\027]66;s=%d;w=%d;%s\007", scale, width, text)
+--     send_escape(escape_seq)
+-- end
+--
+-- -- Example function to create markdown-like headers
+-- function M.markdown_header(text, level)
+--     local scale_map = {
+--         [1] = 3, -- # Header 1 -> 3x size
+--         [2] = 2.5, -- ## Header 2 -> 2.5x size
+--         [3] = 2, -- ### Header 3 -> 2x size
+--         [4] = 1.5, -- #### Header 4 -> 1.5x size
+--         [5] = 1.2, -- ##### Header 5 -> 1.2x size
+--         [6] = 1.1, -- ###### Header 6 -> 1.1x size
+--     }
+--
+--     local scale = scale_map[level] or 1
+--     M.scale_text(text, scale)
+-- end
+--
+-- -- Function to process current line for markdown headers
+-- function M.process_current_line()
+--     local line = vim.api.nvim_get_current_line()
+--     local level = line:match("^(#+)")
+--
+--     if level then
+--         local header_level = #level
+--         local text = line:match("^#+%s*(.*)")
+--         if text then
+--             -- Clear the line and rewrite with scaling
+--             vim.api.nvim_set_current_line("")
+--             M.markdown_header(text, header_level)
+--             print("\n") -- Add newline after scaled text
+--         end
+--     end
+-- end
+--
+-- -- Set up autocommands for markdown files
+-- function M.setup()
+--     if not is_kitty() then
+--         print("Kitty text sizing requires Kitty terminal")
+--         return
+--     end
+--
+--     local group = vim.api.nvim_create_augroup("KittyTextSizing", { clear = true })
+--
+--     -- Example: automatically scale markdown headers on save
+--     vim.api.nvim_create_autocmd("BufWritePre", {
+--         group = group,
+--         pattern = "*.md",
+--         callback = function()
+--             -- This is just an example - you'd need more sophisticated logic
+--             print("Kitty text sizing available - use :lua require('kitty-text-sizing').process_current_line()")
+--         end,
+--     })
+--
+--     -- Create user commands
+--     vim.api.nvim_create_user_command("KittyScale", function(opts)
+--         local scale = tonumber(opts.args) or 2
+--         local line = vim.api.nvim_get_current_line()
+--         M.scale_text(line, scale)
+--     end, { nargs = "?", desc = "Scale current line with Kitty protocol" })
+-- end
+--
+-- return M

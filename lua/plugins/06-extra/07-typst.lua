@@ -1,0 +1,21 @@
+return {}
+--     {
+--         "mason-org/mason.nvim",
+--         opts = ensure_installed({
+--             "tinymist",
+--         }),
+--         config = function()
+--             vim.lsp.config["tinymist"] = {
+--                 cmd = { "tinymist" },
+--                 filetypes = { "typst" },
+--                 settings = {},
+--             }
+--         end,
+--     },
+--     {
+--         "chomosuke/typst-preview.nvim",
+--         ft = "typst",
+--         version = "1.*",
+--         opts = {},
+--     },
+-- }

@@ -79,7 +79,7 @@ return {
             go = { "gofmt" },
             rust = { "rustfmt" },
             lua = { "stylua" },
-            zig = { "zigfmt" },
+            -- zig = { "zigfmt" },
 
             -- Scripting languages
             python = { "isort", "black", "ruff_format" },
